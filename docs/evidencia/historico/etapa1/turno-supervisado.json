@@ -1,0 +1,1611 @@
+{
+  "detector": "supervisado",
+  "piezas": 200,
+  "defectuosas": 78,
+  "enrutado_segun_orden": 200,
+  "destino_correcto": 198,
+  "perdidas": 0,
+  "ciclo_medio_s": 4.05233,
+  "ciclos": [
+    {
+      "semilla": 400000,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.414
+    },
+    {
+      "semilla": 400001,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400002,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400003,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400004,
+      "defecto": null,
+      "puntuacion": 0.0026984126984126986,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400005,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400006,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.464
+    },
+    {
+      "semilla": 400007,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400008,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400009,
+      "defecto": "aranazo",
+      "puntuacion": 0.8709444444444443,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400010,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.468
+    },
+    {
+      "semilla": 400011,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.468
+    },
+    {
+      "semilla": 400012,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400013,
+      "defecto": null,
+      "puntuacion": 0.2013888888888889,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400014,
+      "defecto": null,
+      "puntuacion": 0.0019444444444444442,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400015,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400016,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400017,
+      "defecto": null,
+      "puntuacion": 0.0025,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400018,
+      "defecto": null,
+      "puntuacion": 0.0022222222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400019,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400020,
+      "defecto": "rebaba",
+      "puntuacion": 0.9706666666666667,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400021,
+      "defecto": null,
+      "puntuacion": 0.6480555555555555,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.46
+    },
+    {
+      "semilla": 400022,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400023,
+      "defecto": null,
+      "puntuacion": 0.6713888888888889,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400024,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400025,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400026,
+      "defecto": null,
+      "puntuacion": 0.7147222222222223,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400027,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400028,
+      "defecto": "rebaba",
+      "puntuacion": 0.9493333333333331,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400029,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400030,
+      "defecto": null,
+      "puntuacion": 0.006031746031746031,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400031,
+      "defecto": null,
+      "puntuacion": 0.1613888888888889,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.466
+    },
+    {
+      "semilla": 400032,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400033,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400034,
+      "defecto": null,
+      "puntuacion": 0.2111111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400035,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400036,
+      "defecto": null,
+      "puntuacion": 0.0027777777777777775,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400037,
+      "defecto": null,
+      "puntuacion": 0.0022222222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400038,
+      "defecto": null,
+      "puntuacion": 0.39805555555555555,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400039,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400040,
+      "defecto": null,
+      "puntuacion": 0.20472222222222225,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400041,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400042,
+      "defecto": "rebaba",
+      "puntuacion": 0.9922222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400043,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400044,
+      "defecto": null,
+      "puntuacion": 0.20722222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400045,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400046,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400047,
+      "defecto": null,
+      "puntuacion": 0.013611111111111114,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400048,
+      "defecto": null,
+      "puntuacion": 0.0044444444444444444,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400049,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400050,
+      "defecto": null,
+      "puntuacion": 0.007222222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400051,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400052,
+      "defecto": "rebaba",
+      "puntuacion": 0.9329444444444445,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400053,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400054,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400055,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400056,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400057,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400058,
+      "defecto": null,
+      "puntuacion": 0.021944444444444444,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400059,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400060,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.424
+    },
+    {
+      "semilla": 400061,
+      "defecto": null,
+      "puntuacion": 0.39138888888888884,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400062,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400063,
+      "defecto": null,
+      "puntuacion": 0.0027777777777777775,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400064,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400065,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400066,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400067,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400068,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.464
+    },
+    {
+      "semilla": 400069,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400070,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400071,
+      "defecto": null,
+      "puntuacion": 0.0022222222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400072,
+      "defecto": "rebaba",
+      "puntuacion": 0.9025,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400073,
+      "defecto": "rebaba",
+      "puntuacion": 0.9328888888888889,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400074,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400075,
+      "defecto": null,
+      "puntuacion": 0.00611111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400076,
+      "defecto": null,
+      "puntuacion": 0.0044444444444444444,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.468
+    },
+    {
+      "semilla": 400077,
+      "defecto": null,
+      "puntuacion": 0.00861111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400078,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400079,
+      "defecto": null,
+      "puntuacion": 0.013111111111111112,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400080,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400081,
+      "defecto": null,
+      "puntuacion": 0.21805555555555556,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400082,
+      "defecto": null,
+      "puntuacion": 0.0025,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400083,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400084,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400085,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.466
+    },
+    {
+      "semilla": 400086,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400087,
+      "defecto": null,
+      "puntuacion": 0.024166666666666663,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400088,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400089,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400090,
+      "defecto": "mancha",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400091,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400092,
+      "defecto": null,
+      "puntuacion": 0.015277777777777779,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400093,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400094,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400095,
+      "defecto": null,
+      "puntuacion": 0.14694444444444443,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400096,
+      "defecto": null,
+      "puntuacion": 0.20472222222222225,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400097,
+      "defecto": null,
+      "puntuacion": 0.015666666666666666,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400098,
+      "defecto": null,
+      "puntuacion": 0.6647222222222222,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400099,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400100,
+      "defecto": null,
+      "puntuacion": 0.008055555555555555,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400101,
+      "defecto": null,
+      "puntuacion": 0.34472222222222226,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400102,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400103,
+      "defecto": null,
+      "puntuacion": 0.005396825396825397,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400104,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400105,
+      "defecto": "rebaba",
+      "puntuacion": 0.9165555555555557,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400106,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400107,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400108,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400109,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400110,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400111,
+      "defecto": null,
+      "puntuacion": 0.6513888888888889,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400112,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400113,
+      "defecto": null,
+      "puntuacion": 0.1436111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400114,
+      "defecto": "mancha",
+      "puntuacion": 0.9534444444444443,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400115,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400116,
+      "defecto": null,
+      "puntuacion": 0.0005555555555555556,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400117,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400118,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400119,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400120,
+      "defecto": null,
+      "puntuacion": 0.11194444444444443,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.466
+    },
+    {
+      "semilla": 400121,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400122,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.468
+    },
+    {
+      "semilla": 400123,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400124,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400125,
+      "defecto": null,
+      "puntuacion": 0.005198412698412698,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400126,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400127,
+      "defecto": null,
+      "puntuacion": 0.1436111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400128,
+      "defecto": null,
+      "puntuacion": 0.14694444444444443,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400129,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400130,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400131,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400132,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400133,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400134,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400135,
+      "defecto": "rebaba",
+      "puntuacion": 0.9484444444444443,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400136,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400137,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.464
+    },
+    {
+      "semilla": 400138,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400139,
+      "defecto": null,
+      "puntuacion": 0.0044444444444444444,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400140,
+      "defecto": null,
+      "puntuacion": 0.17861111111111114,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400141,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400142,
+      "defecto": "rebaba",
+      "puntuacion": 0.9972222222222221,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400143,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400144,
+      "defecto": null,
+      "puntuacion": 0.12138888888888888,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400145,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400146,
+      "defecto": "rebaba",
+      "puntuacion": 0.9667777777777776,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400147,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400148,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400149,
+      "defecto": null,
+      "puntuacion": 0.04477777777777778,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400150,
+      "defecto": "rebaba",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400151,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400152,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400153,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400154,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.468
+    },
+    {
+      "semilla": 400155,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400156,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400157,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400158,
+      "defecto": null,
+      "puntuacion": 0.013333333333333334,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400159,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400160,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400161,
+      "defecto": null,
+      "puntuacion": 0.0009523809523809524,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400162,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400163,
+      "defecto": null,
+      "puntuacion": 0.013611111111111114,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400164,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400165,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400166,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400167,
+      "defecto": null,
+      "puntuacion": 0.20472222222222225,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400168,
+      "defecto": null,
+      "puntuacion": 0.1136111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400169,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400170,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400171,
+      "defecto": null,
+      "puntuacion": 0.0005555555555555556,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400172,
+      "defecto": null,
+      "puntuacion": 0.01,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.472
+    },
+    {
+      "semilla": 400173,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400174,
+      "defecto": null,
+      "puntuacion": 0.0025,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400175,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400176,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400177,
+      "defecto": null,
+      "puntuacion": 0.004365079365079364,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400178,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400179,
+      "defecto": "rebaba",
+      "puntuacion": 0.9894444444444443,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400180,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.464
+    },
+    {
+      "semilla": 400181,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400182,
+      "defecto": null,
+      "puntuacion": 0.013333333333333334,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400183,
+      "defecto": null,
+      "puntuacion": 0.0032539682539682534,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.476
+    },
+    {
+      "semilla": 400184,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400185,
+      "defecto": null,
+      "puntuacion": 0.0016666666666666668,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.48
+    },
+    {
+      "semilla": 400186,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.416
+    },
+    {
+      "semilla": 400187,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400188,
+      "defecto": "aranazo",
+      "puntuacion": 0.9956666666666666,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400189,
+      "defecto": null,
+      "puntuacion": 0.0033333333333333335,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400190,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.422
+    },
+    {
+      "semilla": 400191,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400192,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.474
+    },
+    {
+      "semilla": 400193,
+      "defecto": "aranazo",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400194,
+      "defecto": null,
+      "puntuacion": 0.003611111111111111,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.47
+    },
+    {
+      "semilla": 400195,
+      "defecto": "taladro_ausente",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400196,
+      "defecto": null,
+      "puntuacion": 0.721388888888889,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.418
+    },
+    {
+      "semilla": 400197,
+      "defecto": null,
+      "puntuacion": 0.0,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    },
+    {
+      "semilla": 400198,
+      "defecto": "mancha",
+      "puntuacion": 1.0,
+      "orden": "rechazar",
+      "destino": "rechazadas",
+      "duracion_s": 3.42
+    },
+    {
+      "semilla": 400199,
+      "defecto": null,
+      "puntuacion": 0.6277777777777778,
+      "orden": "aceptar",
+      "destino": "aceptadas",
+      "duracion_s": 4.478
+    }
+  ]
+}

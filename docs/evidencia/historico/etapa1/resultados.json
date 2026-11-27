@@ -1,0 +1,280 @@
+{
+  "tamanos": {
+    "ajuste_buenas": 300,
+    "ajuste_por_defecto": 100,
+    "calibracion_buenas": 400,
+    "prueba_buenas": 500,
+    "prueba_por_defecto": 125
+  },
+  "bases_de_semillas": {
+    "ajuste": 0,
+    "calibracion": 100000,
+    "prueba": 200000,
+    "luz": 300000,
+    "degradada": 700000
+  },
+  "defecto_no_visto_por_supervisado": "rebaba",
+  "umbrales": {
+    "diferencia": 14.0,
+    "estadistico": 4.1494011878967285,
+    "supervisado": 0.7080555555555557
+  },
+  "conjuntos": {
+    "prueba": {
+      "diferencia": {
+        "vp": 433,
+        "fp": 12,
+        "fn": 67,
+        "vn": 488,
+        "precision": 0.9730337078651685,
+        "recall": 0.866,
+        "falsos_rechazos": 0.024,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 0.976,
+          "taladro_ausente": 1.0,
+          "rebaba": 0.488
+        }
+      },
+      "estadistico": {
+        "vp": 497,
+        "fp": 11,
+        "fn": 3,
+        "vn": 489,
+        "precision": 0.9783464566929134,
+        "recall": 0.994,
+        "falsos_rechazos": 0.022,
+        "recall_por_defecto": {
+          "aranazo": 0.984,
+          "mancha": 0.992,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      },
+      "supervisado": {
+        "vp": 499,
+        "fp": 9,
+        "fn": 1,
+        "vn": 491,
+        "precision": 0.9822834645669292,
+        "recall": 0.998,
+        "falsos_rechazos": 0.018,
+        "recall_por_defecto": {
+          "aranazo": 0.992,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      }
+    },
+    "luz": {
+      "diferencia": {
+        "vp": 434,
+        "fp": 12,
+        "fn": 66,
+        "vn": 488,
+        "precision": 0.9730941704035875,
+        "recall": 0.868,
+        "falsos_rechazos": 0.024,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 0.968,
+          "taladro_ausente": 1.0,
+          "rebaba": 0.504
+        }
+      },
+      "estadistico": {
+        "vp": 498,
+        "fp": 11,
+        "fn": 2,
+        "vn": 489,
+        "precision": 0.9783889980353635,
+        "recall": 0.996,
+        "falsos_rechazos": 0.022,
+        "recall_por_defecto": {
+          "aranazo": 0.992,
+          "mancha": 0.992,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      },
+      "supervisado": {
+        "vp": 499,
+        "fp": 9,
+        "fn": 1,
+        "vn": 491,
+        "precision": 0.9822834645669292,
+        "recall": 0.998,
+        "falsos_rechazos": 0.018,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 0.992,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      }
+    },
+    "degradada": {
+      "diferencia": {
+        "vp": 494,
+        "fp": 449,
+        "fn": 6,
+        "vn": 51,
+        "precision": 0.5238600212089077,
+        "recall": 0.988,
+        "falsos_rechazos": 0.898,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 0.952
+        }
+      },
+      "estadistico": {
+        "vp": 499,
+        "fp": 417,
+        "fn": 1,
+        "vn": 83,
+        "precision": 0.5447598253275109,
+        "recall": 0.998,
+        "falsos_rechazos": 0.834,
+        "recall_por_defecto": {
+          "aranazo": 0.992,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      },
+      "supervisado": {
+        "vp": 499,
+        "fp": 438,
+        "fn": 1,
+        "vn": 62,
+        "precision": 0.5325506937033084,
+        "recall": 0.998,
+        "falsos_rechazos": 0.876,
+        "recall_por_defecto": {
+          "aranazo": 0.992,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      }
+    },
+    "gradiente": {
+      "diferencia": {
+        "vp": 494,
+        "fp": 443,
+        "fn": 6,
+        "vn": 57,
+        "precision": 0.5272145144076841,
+        "recall": 0.988,
+        "falsos_rechazos": 0.886,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 0.952
+        }
+      },
+      "estadistico": {
+        "vp": 500,
+        "fp": 428,
+        "fn": 0,
+        "vn": 72,
+        "precision": 0.5387931034482759,
+        "recall": 1.0,
+        "falsos_rechazos": 0.856,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      },
+      "supervisado": {
+        "vp": 500,
+        "fp": 445,
+        "fn": 0,
+        "vn": 55,
+        "precision": 0.5291005291005291,
+        "recall": 1.0,
+        "falsos_rechazos": 0.89,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 1.0,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      }
+    },
+    "desenfoque": {
+      "diferencia": {
+        "vp": 440,
+        "fp": 11,
+        "fn": 60,
+        "vn": 489,
+        "precision": 0.975609756097561,
+        "recall": 0.88,
+        "falsos_rechazos": 0.022,
+        "recall_por_defecto": {
+          "aranazo": 1.0,
+          "mancha": 0.968,
+          "taladro_ausente": 1.0,
+          "rebaba": 0.552
+        }
+      },
+      "estadistico": {
+        "vp": 494,
+        "fp": 0,
+        "fn": 6,
+        "vn": 500,
+        "precision": 1.0,
+        "recall": 0.988,
+        "falsos_rechazos": 0.0,
+        "recall_por_defecto": {
+          "aranazo": 0.984,
+          "mancha": 0.968,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      },
+      "supervisado": {
+        "vp": 497,
+        "fp": 0,
+        "fn": 3,
+        "vn": 500,
+        "precision": 1.0,
+        "recall": 0.994,
+        "falsos_rechazos": 0.0,
+        "recall_por_defecto": {
+          "aranazo": 0.992,
+          "mancha": 0.984,
+          "taladro_ausente": 1.0,
+          "rebaba": 1.0
+        }
+      }
+    }
+  },
+  "latencia": {
+    "diferencia": {
+      "mediana_ms": 0.8462499999950523,
+      "p95_ms": 1.0555450000538258
+    },
+    "estadistico": {
+      "mediana_ms": 0.5530499997803418,
+      "p95_ms": 0.6904199997279648
+    },
+    "supervisado": {
+      "mediana_ms": 6.23440000026676,
+      "p95_ms": 7.382875000166677
+    }
+  },
+  "entorno": {
+    "python": "3.11.15",
+    "mujoco": "3.5.0",
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2",
+    "procesador": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  }
+}

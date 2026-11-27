@@ -1,0 +1,44 @@
+# Parámetros del estudio confirmatorio. Se fijaron junto con docs/preregistro.md.
+# Cambiar un valor aquí es una desviación del preregistro y debe anotarse en docs/decisiones.md.
+
+[diseno]
+replicas = 5
+semilla_confirmatoria = 20_000_000   # primera semilla de la réplica 0
+salto_entre_replicas = 1_000_000
+semilla_desarrollo = 90_000_000      # solo para programar y depurar
+
+[tamanos]                            # piezas por réplica
+ajuste_buenas = 400
+ajuste_por_defecto = 100             # solo los defectos visibles para el detector supervisado
+calibracion_buenas = 500
+prueba_buenas = 500
+prueba_por_defecto = 125
+
+[calibracion]
+alfa = 0.02                          # tasa objetivo de falsos rechazos
+alfa_deriva = 0.01                   # tasa objetivo de falsas alarmas del monitor
+remuestreos = 2000                   # particiones calibración/prueba para comprobar la cobertura
+
+[detectores]
+principal = "estadistico"
+correccion_referencia = "plano"
+correcciones = ["global", "plano", "cuadratica", "homomorfica"]
+
+[perturbaciones]                     # cada nivel se evalúa por separado
+gradiente = [0.05, 0.10, 0.20, 0.30]  # amplitud relativa de la rampa
+foco = [0.2, 0.4, 0.8, 1.6]           # caída cuadrática desde un centro aleatorio
+desenfoque = [0.6, 1.2, 2.0]          # desviación del desenfoque gaussiano, en píxeles
+ruido = [4.0, 8.0]                    # ruido añadido, en niveles de gris
+
+[pod]                                # tamaño característico del defecto, en milímetros
+piezas_por_defecto = 400
+aranazo = [0.08, 1.6]                 # anchura
+mancha = [0.4, 8.0]                   # eje mayor
+rebaba = [0.15, 4.2]                  # radio del saliente
+
+[eficiencia]
+piezas_buenas = [10, 25, 50, 100, 200, 400]
+
+[estacion]
+piezas = 200
+foco_prueba = 0.8

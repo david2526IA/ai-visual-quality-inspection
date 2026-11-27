@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Interfaz de la estación. Sin dependencias externas: funciona sin conexión. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estación de inspección visual</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <h1>Estación de inspección visual</h1>
+      <p class="subtitulo">Detectar, calibrar y saber cuándo dejar de decidir</p>
+    </div>
+    <div class="cabecera-estado">
+      <span class="etiqueta">Simulación MuJoCo</span>
+      <span id="fase" class="pastilla" role="status">Conectando…</span>
+      <button id="tema" class="boton suave" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+    </div>
+  </header>
+
+  <nav class="pestanas" role="tablist">
+    <button role="tab" data-panel="directo" aria-selected="true">En directo</button>
+    <button role="tab" data-panel="estudio" aria-selected="false">Estudio</button>
+    <button role="tab" data-panel="historial" aria-selected="false">Historial</button>
+    <button role="tab" data-panel="acerca" aria-selected="false">Acerca de</button>
+  </nav>
+
+  <p id="aviso" class="aviso" hidden></p>
+
+  <main>
+    <!-- ── En directo ─────────────────────────────────────────────── -->
+    <section id="directo" class="panel rejilla-directo">
+      <div class="columna">
+        <figure class="tarjeta video">
+          <img id="img-escena" alt="Vista general de la cinta, la cámara y el empujador" hidden>
+          <div id="carga" class="vacio"><span class="giro" aria-hidden="true"></span><span id="carga-texto">Preparando la estación</span></div>
+          <figcaption>Render de la simulación física</figcaption>
+        </figure>
+
+        <div class="indicadores" aria-label="Indicadores del turno">
+          <div class="indicador"><span>Piezas</span><strong id="k-piezas">0</strong></div>
+          <div class="indicador"><span>Destino correcto</span><strong id="k-correctas">–</strong></div>
+          <div class="indicador"><span>Buenas rechazadas</span><strong id="k-falsos">0</strong></div>
+          <div class="indicador"><span>Defectuosas aceptadas</span><strong id="k-escapes">0</strong></div>
+          <div class="indicador"><span>Retenidas</span><strong id="k-retenidas">0</strong></div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Puntuación frente al umbral</h2>
+          <p class="nota">Cada punto es una pieza. Por encima de la línea (1,0) supera el umbral.</p>
+          <div class="leyenda">
+            <span><i class="punto buena"></i>Buena</span>
+            <span><i class="punto mala"></i>Con defecto</span>
+          </div>
+          <div class="grafica"><svg id="grafica" viewBox="0 0 640 190" role="img" aria-label="Puntuaciones de las últimas piezas"></svg><div id="emergente" class="emergente" hidden></div></div>
+        </div>
+      </div>
+
+      <div class="columna">
+        <form id="controles" class="tarjeta">
+          <h2>Control de la línea</h2>
+          <div class="botonera">
+            <button type="button" class="boton principal" data-accion="iniciar">Iniciar</button>
+            <button type="button" class="boton" data-accion="pausar">Pausar</button>
+            <button type="button" class="boton" data-accion="paso">Una pieza</button>
+            <button type="button" class="boton suave" data-accion="reiniciar">Reiniciar</button>
+          </div>
+          <label>Detector
+            <select name="detector">
+              <option value="diferencia">Diferencia con pieza patrón</option>
+              <option value="estadistico">Estadístico por píxel</option>
+              <option value="supervisado">Bosque aleatorio supervisado</option>
+            </select>
+          </label>
+          <label>Corrección de iluminación
+            <select name="correccion">
+              <option value="global">Global</option>
+              <option value="plano">Plana</option>
+              <option value="cuadratica">Cuadrática</option>
+              <option value="homomorfica">Homomórfica</option>
+            </select>
+          </label>
+          <label class="fila"><input type="checkbox" name="monitor"> Monitor de deriva (retiene si cambian las condiciones)</label>
+          <fieldset>
+            <legend>Provocar un fallo</legend>
+            <label>Perturbación
+              <select name="perturbacion">
+                <option value="ninguna">Ninguna</option>
+                <option value="gradiente">Gradiente de luz</option>
+                <option value="foco">Foco radial</option>
+                <option value="desenfoque">Desenfoque</option>
+                <option value="ruido">Ruido de sensor</option>
+              </select>
+            </label>
+            <label>Intensidad <output id="nivel-valor">–</output>
+              <input type="range" name="nivel" min="0" max="1" step="0.05" value="0" disabled>
+            </label>
+          </fieldset>
+          <label>Pieza que entra
+            <select name="defecto_forzado">
+              <option value="aleatorio">Al azar</option>
+              <option value="ninguno">Siempre buena</option>
+              <option value="aranazo">Arañazo</option>
+              <option value="mancha">Mancha</option>
+              <option value="taladro_ausente">Taladro ausente</option>
+              <option value="rebaba">Rebaba</option>
+            </select>
+          </label>
+          <label>Velocidad <output id="velocidad-valor">1×</output>
+            <input type="range" name="velocidad" min="0.5" max="4" step="0.5" value="1">
+          </label>
+          <p class="nota">Los cambios se aplican a la pieza siguiente.</p>
+        </form>
+
+        <div class="tarjeta">
+          <h2>Última decisión</h2>
+          <p id="sin-decision" class="vacio corto">Pulsa «Iniciar» o «Una pieza».</p>
+          <div id="decision" hidden>
+            <p><span id="d-orden" class="pastilla grande"></span></p>
+            <p id="d-motivo" class="nota"></p>
+            <div class="miniaturas">
+              <figure><img id="img-camara" alt="Imagen de la cámara de inspección"><figcaption>Cámara</figcaption></figure>
+              <figure><img id="img-vista" alt="Vista alineada y corregida"><figcaption>Vista corregida</figcaption></figure>
+              <figure><img id="img-mapa" alt="Mapa de anomalía"><figcaption>Anomalía</figcaption></figure>
+            </div>
+            <dl class="datos">
+              <dt>Pieza real</dt><dd id="d-real"></dd>
+              <dt>Puntuación / umbral</dt><dd id="d-puntuacion"></dd>
+              <dt>Deriva / umbral</dt><dd id="d-deriva"></dd>
+              <dt>Tiempo de decisión</dt><dd id="d-latencia"></dd>
+              <dt>Destino</dt><dd id="d-destino"></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Estudio ────────────────────────────────────────────────── -->
+    <section id="estudio" class="panel" hidden>
+      <p id="estudio-vacio" class="tarjeta vacio">Todavía no hay datos del estudio. Ejecuta <code>python -m inspeccion estudio</code>.</p>
+      <div id="estudio-contenido" hidden>
+        <div class="tarjeta">
+          <h2>Hipótesis preregistradas</h2>
+          <p id="estudio-meta" class="nota"></p>
+          <div class="desplazable"><table id="tabla-hipotesis"><thead><tr><th>Id</th><th>Hipótesis</th><th>Resultado</th><th>Cifras</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="tarjeta">
+          <h2>Falsos rechazos y recall por condición</h2>
+          <label class="en-linea">Condición <select id="condicion"></select></label>
+          <div class="desplazable"><table id="tabla-condicion"><thead><tr><th>Corrección</th><th>Buenas rechazadas</th><th>Defectos detectados</th></tr></thead><tbody></tbody></table></div>
+          <p class="nota">Detector estadístico. Entre corchetes, intervalo de Wilson al 95 %.</p>
+        </div>
+        <div id="figuras" class="figuras"></div>
+      </div>
+    </section>
+
+    <!-- ── Historial ──────────────────────────────────────────────── -->
+    <section id="historial" class="panel" hidden>
+      <div class="tarjeta">
+        <h2>Piezas de esta sesión</h2>
+        <label class="fila"><input type="checkbox" id="solo-errores"> Mostrar solo errores y retenidas</label>
+        <p id="historial-vacio" class="vacio corto">Aún no ha pasado ninguna pieza.</p>
+        <div class="desplazable"><table id="tabla-historial" hidden><thead><tr><th>N.º</th><th>Pieza real</th><th>Orden</th><th>Destino</th><th>Puntuación / umbral</th><th>Inspector</th><th>Perturbación</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ── Acerca de ──────────────────────────────────────────────── -->
+    <section id="acerca" class="panel" hidden>
+      <div class="tarjeta prosa">
+        <h2>Qué hace</h2>
+        <p>Una placa simulada avanza por una cinta. Una cámara cenital la fotografía, el inspector decide y un empujador retira las defectuosas.</p>
+        <h2>Cómo decide</h2>
+        <ol>
+          <li>Localiza la pieza y la alinea.</li>
+          <li>Si el monitor está activo y la imagen no se parece a las de calibración, la <strong>retiene</strong>.</li>
+          <li>Corrige la iluminación, puntúa la pieza y la compara con un umbral conforme que apunta a un 2 % de falsos rechazos.</li>
+        </ol>
+        <h2>Límites</h2>
+        <ul>
+          <li><strong>Todo es simulado.</strong> No hay cámara, cinta ni actuador físicos.</li>
+          <li>Los defectos son formas sencillas sobre un material liso, sin reflejos ni sombras.</li>
+          <li>El monitor es sensible también a cambios que no perjudican la detección.</li>
+          <li>La garantía del umbral solo vale mientras las condiciones sean las de calibración.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

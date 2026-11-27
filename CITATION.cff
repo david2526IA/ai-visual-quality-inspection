@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Si utilizas este software o sus resultados, cita esta versión del proyecto."
+title: "Estación de inspección visual con rechazo automático"
+type: software
+version: 0.3.0
+authors:
+  - name: "david2526IA"
+    alias: "david2526IA"
+abstract: >-
+  Estación industrial simulada en MuJoCo para estudiar detección de defectos,
+  calibración de umbrales y monitorización de cambios de iluminación mediante
+  un protocolo preregistrado y reproducible.
+keywords:
+  - visión artificial
+  - inspección industrial
+  - MuJoCo
+  - calibración conforme
+  - monitorización de deriva

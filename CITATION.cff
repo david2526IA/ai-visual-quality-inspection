@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Si utilizas este software o sus resultados, cita esta versión del proyecto."
 title: "Estación de inspección visual con rechazo automático"
 type: software
+license: MIT
+repository-code: "https://github.com/david2526IA/ai-visual-quality-inspection"
 version: 0.3.0
 authors:
   - name: "david2526IA"

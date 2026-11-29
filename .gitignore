@@ -1,4 +1,12 @@
 .venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
 __pycache__/
 *.pyc
 salidas/

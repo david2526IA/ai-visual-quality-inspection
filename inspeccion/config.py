@@ -1,8 +1,7 @@
 """Carga la configuración del estudio desde ``config/estudio.toml``."""
 
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 RUTA_PREDETERMINADA = Path(__file__).resolve().parent.parent / "config" / "estudio.toml"
 

@@ -1,0 +1,33 @@
+{
+ "fecha": "2026-11-29T01:51:16",
+ "equipo": {
+  "sistema": "Windows 11 (compilación 26200)",
+  "procesador": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "nucleos_logicos": 24,
+  "python": "3.11.15",
+  "computo": "CPU; la GPU solo se usa para renderizar"
+ },
+ "correccion": "plano",
+ "piezas_de_ajuste": 700,
+ "piezas_medidas": 200,
+ "repeticiones_de_ajuste": 3,
+ "preparacion_completa_s": 38.8,
+ "memoria_maxima_mib": 677,
+ "detectores": {
+  "diferencia": {
+   "ajuste_s_mediana": 0.171,
+   "decision_ms_mediana": 10.617,
+   "decision_ms_p95": 14.053
+  },
+  "estadistico": {
+   "ajuste_s_mediana": 0.097,
+   "decision_ms_mediana": 8.91,
+   "decision_ms_p95": 11.445
+  },
+  "supervisado": {
+   "ajuste_s_mediana": 1.704,
+   "decision_ms_mediana": 25.015,
+   "decision_ms_p95": 34.735
+  }
+ }
+}

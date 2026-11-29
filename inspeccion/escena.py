@@ -98,7 +98,7 @@ def _xml() -> str:
 <mujoco model="estacion_inspeccion">
   <option timestep="0.002" integrator="implicitfast"/>
   <visual>
-    <global offwidth="1280" offheight="720"/>
+    <global offwidth="1920" offheight="1080"/>
     <headlight ambient="0 0 0" diffuse="0 0 0" specular="0 0 0"/>
     <quality offsamples="4" shadowsize="2048"/>
     <map znear="0.01"/>

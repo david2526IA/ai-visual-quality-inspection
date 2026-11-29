@@ -21,17 +21,17 @@
   </header>
 
   <nav class="pestanas" role="tablist">
-    <button role="tab" data-panel="directo" aria-selected="true">En directo</button>
-    <button role="tab" data-panel="estudio" aria-selected="false">Estudio</button>
-    <button role="tab" data-panel="historial" aria-selected="false">Historial</button>
-    <button role="tab" data-panel="acerca" aria-selected="false">Acerca de</button>
+    <button role="tab" id="pestana-directo" aria-controls="directo" data-panel="directo" aria-selected="true">En directo</button>
+    <button role="tab" id="pestana-estudio" aria-controls="estudio" data-panel="estudio" aria-selected="false">Estudio</button>
+    <button role="tab" id="pestana-historial" aria-controls="historial" data-panel="historial" aria-selected="false">Historial</button>
+    <button role="tab" id="pestana-acerca" aria-controls="acerca" data-panel="acerca" aria-selected="false">Acerca de</button>
   </nav>
 
   <p id="aviso" class="aviso" hidden></p>
 
   <main>
     <!-- ── En directo ─────────────────────────────────────────────── -->
-    <section id="directo" class="panel rejilla-directo">
+    <section id="directo" class="panel rejilla-directo" role="tabpanel" aria-labelledby="pestana-directo">
       <div class="columna">
         <figure class="tarjeta video">
           <img id="img-escena" alt="Vista general de la cinta, la cámara y el empujador" hidden>
@@ -95,7 +95,7 @@
               </select>
             </label>
             <label>Intensidad <output id="nivel-valor">–</output>
-              <input type="range" name="nivel" min="0" max="1" step="0.05" value="0" disabled>
+              <input type="range" name="nivel" aria-label="Intensidad de la perturbación" min="0" max="1" step="0.05" value="0" disabled>
             </label>
           </fieldset>
           <label>Pieza que entra
@@ -109,7 +109,7 @@
             </select>
           </label>
           <label>Velocidad <output id="velocidad-valor">1×</output>
-            <input type="range" name="velocidad" min="0.5" max="4" step="0.5" value="1">
+            <input type="range" name="velocidad" aria-label="Velocidad de la simulación" min="0.5" max="4" step="0.5" value="1">
           </label>
           <p class="nota">Los cambios se aplican a la pieza siguiente.</p>
         </form>
@@ -138,7 +138,7 @@
     </section>
 
     <!-- ── Estudio ────────────────────────────────────────────────── -->
-    <section id="estudio" class="panel" hidden>
+    <section id="estudio" class="panel" role="tabpanel" aria-labelledby="pestana-estudio" hidden>
       <p id="estudio-vacio" class="tarjeta vacio">Todavía no hay datos del estudio. Ejecuta <code>python -m inspeccion estudio</code>.</p>
       <div id="estudio-contenido" hidden>
         <div class="tarjeta">
@@ -157,17 +157,23 @@
     </section>
 
     <!-- ── Historial ──────────────────────────────────────────────── -->
-    <section id="historial" class="panel" hidden>
+    <section id="historial" class="panel" role="tabpanel" aria-labelledby="pestana-historial" hidden>
       <div class="tarjeta">
         <h2>Piezas de esta sesión</h2>
         <label class="fila"><input type="checkbox" id="solo-errores"> Mostrar solo errores y retenidas</label>
         <p id="historial-vacio" class="vacio corto">Aún no ha pasado ninguna pieza.</p>
         <div class="desplazable"><table id="tabla-historial" hidden><thead><tr><th>N.º</th><th>Pieza real</th><th>Orden</th><th>Destino</th><th>Puntuación / umbral</th><th>Inspector</th><th>Perturbación</th></tr></thead><tbody></tbody></table></div>
       </div>
+      <div class="tarjeta">
+        <h2>Ejecuciones guardadas</h2>
+        <p class="nota">Se guardan en este equipo. Un reinicio abre una ejecución nueva. Se muestran las 20 más recientes.</p>
+        <p id="ejecuciones-vacio" class="vacio corto">Todavía no hay ejecuciones guardadas.</p>
+        <div id="ejecuciones"></div>
+      </div>
     </section>
 
     <!-- ── Acerca de ──────────────────────────────────────────────── -->
-    <section id="acerca" class="panel" hidden>
+    <section id="acerca" class="panel" role="tabpanel" aria-labelledby="pestana-acerca" hidden>
       <div class="tarjeta prosa">
         <h2>Qué hace</h2>
         <p>Una placa simulada avanza por una cinta. Una cámara cenital la fotografía, el inspector decide y un empujador retira las defectuosas.</p>

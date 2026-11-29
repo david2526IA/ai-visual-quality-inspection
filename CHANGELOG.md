@@ -34,5 +34,4 @@ Los cambios del proyecto se registran aquí por versión. Las fechas de los resu
 
 ### Pendiente
 
-- Primer resultado del workflow de integración continua cuando el repositorio esté conectado a GitHub.
 - CAD de fabricación y escena Blender de presentación en la pasada visual posterior.

@@ -121,7 +121,6 @@ El CAD detallado y el render de presentación en Blender quedan pendientes y est
 
 ## Qué falta
 
-- Confirmar el primer resultado del workflow de GitHub Actions cuando el repositorio esté conectado a GitHub.
 - CAD detallado y material de Blender, según [`diseno/ENCARGO.md`](diseno/ENCARGO.md).
 
 ## Extensiones posteriores

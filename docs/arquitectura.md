@@ -40,6 +40,9 @@ flowchart LR
 | Estudio y análisis | `estudios.py`, `estadistica.py` | Recoger resultados pareados, evaluar las hipótesis, intervalos, pruebas, eficiencia y curvas POD. |
 | Presentación de evidencia | `figuras.py`, `media.py` | Generar figuras analíticas, mapas y vídeo a partir de los datos o la simulación. |
 | Interfaz web | `web.servidor`, `web.simulador`, `web/static/` | Exponer operación local, controles, imagen, estado e historial mediante el comando `python -m inspeccion web`. |
+| Registro | `historial.py` | Guardar cada ejecución y sus fallos en `salidas/historial/`, de forma atómica. |
+| Intercambio de diseño | `exportar.py` | Escribir cotas, cámaras, luces y trayectorias en `diseno/datos/`. |
+| Coste de cómputo | `rendimiento.py` | Medir ajuste, latencia y memoria en el equipo que lo ejecuta. |
 
 ## Flujo de una pieza
 
@@ -57,7 +60,7 @@ Una imagen ilegible no se convierte en una aceptación. Según esté activo el m
 - `config/estudio.toml` fija tamaños, semillas, correcciones y perturbaciones; `docs/preregistro.md` fija pregunta, hipótesis y criterios.
 - `datos.TRAMOS` define los rangos de semillas; `escena.Pieza` y `cotas.py` fijan los parámetros geométricos usados por la simulación.
 - `docs/evidencia/estudio.json` será la salida confirmatoria; un archivo con `reducido=true` pertenece al desarrollo y no se combina con ella.
-- La escena MuJoCo genera la geometría que usa el experimento. El CAD de FreeCAD es preliminar; el acabado técnico y visual en Blender se completa en una pasada de diseño posterior.
+- La escena MuJoCo genera la geometría que usa el experimento. El CAD de FreeCAD es preliminar; el acabado técnico y visual en Blender se completa en una pasada de diseño posterior, descrita en `diseno/ENCARGO.md`.
 - Las imágenes de MuJoCo prueban el comportamiento simulado. Un render de Blender ilustra diseño y presentación; no constituye una prueba de funcionamiento.
 
 ## Separación entre función y diseño visual

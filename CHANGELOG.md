@@ -25,6 +25,7 @@ Los cambios del proyecto se registran aquí por versión. Las fechas de los resu
 
 ### Corregido
 
+- Dos ejecuciones iniciadas en el mismo instante del reloj ya no escriben en el mismo fichero de historial.
 - Enlace roto, subtítulos adelantados, un rótulo equivocado en el vídeo guía y el guion de vídeo que no arrancaba.
 
 ### Resultados

@@ -5,6 +5,7 @@ la línea de órdenes) es un fichero JSON independiente. Se reescribe tras cada 
 modo que un cierre brusco no pierde lo ya procesado.
 """
 
+import itertools
 import json
 import os
 from collections.abc import Sequence
@@ -15,6 +16,9 @@ from .estacion import Ciclo, resumen
 
 CARPETA = Path(__file__).resolve().parent.parent / "salidas" / "historial"
 EJECUCIONES_VISIBLES = 20  # las más recientes que se devuelven por defecto
+# El reloj de Windows puede dar el mismo instante a dos llamadas seguidas: un contador
+# deshace el empate y conserva el orden, y el número de proceso separa dos programas.
+_ORDEN = itertools.count()
 
 
 def es_fallo(ciclo: Ciclo) -> bool:
@@ -38,7 +42,7 @@ class Ejecucion:
         inicio = datetime.now()
         self.origen = origen
         self.inicio = inicio.isoformat(timespec="seconds")
-        self.ruta = carpeta / f"{inicio:%Y%m%d-%H%M%S-%f}-{origen}.json"
+        self.ruta = carpeta / f"{inicio:%Y%m%d-%H%M%S-%f}-{next(_ORDEN):06d}-{os.getpid()}-{origen}.json"
         self._ciclos: list[Ciclo] = []
         self._inspectores: list[str] = []
         self._perturbaciones: list[str] = []

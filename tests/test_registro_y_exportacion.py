@@ -3,7 +3,9 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -67,6 +69,14 @@ class PruebasHistorial(unittest.TestCase):
         self.assertEqual(guardada["fallos"][0]["semilla"], 7)
         self.assertEqual(guardada["perturbaciones"], ["ninguna", "foco 0.8"])
         self.assertEqual(list(self.carpeta.glob("*.tmp")), [])
+
+    def test_dos_ejecuciones_en_el_mismo_instante_no_se_pisan(self) -> None:
+        """Con el reloj parado se guardan las dos y la más reciente sigue yendo primero."""
+        with patch("inspeccion.historial.datetime") as reloj:
+            reloj.now.return_value = datetime(2026, 1, 1, 12, 0, 0)
+            for nombre in ("primera", "segunda"):
+                Ejecucion("web", self.carpeta).anotar(ciclo(None, "aceptadas"), nombre)
+        self.assertEqual([e["inspectores"] for e in listar(self.carpeta)], [["segunda"], ["primera"]])
 
     def test_listar_ordena_limita_y_omite_ficheros_danados(self) -> None:
         """Lo más reciente va primero y un fichero roto no impide leer el resto."""

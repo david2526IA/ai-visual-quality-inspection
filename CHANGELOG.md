@@ -16,6 +16,7 @@ Los cambios del proyecto se registran aquí por versión. Las fechas de los resu
 - Órdenes `exportar` (datos para CAD y Blender) y `rendimiento` (coste de cómputo).
 - Encargo de diseño autocontenido en `diseno/` y capturas de la interfaz.
 - Licencia MIT.
+- Orden `datos-entrenamiento` y `entrenamiento/PENDIENTE.md` para el detector profundo que se entrenará en otro equipo.
 
 ### Cambiado
 

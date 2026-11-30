@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:04,000
+G13 · Inspección visual con rechazo automático
+Estación, cámara y piezas generadas en MuJoCo.
+
+2
+00:00:04,000 --> 00:00:08,500
+CASO 1 · Pieza buena
+Observa el ciclo y cómo se compara la puntuación con el umbral.
+
+3
+00:00:08,500 --> 00:00:11,933
+CASO 1 · Arañazo
+La vista corregida y el mapa ayudan a explicar cada decisión.
+
+4
+00:00:11,933 --> 00:00:15,367
+CASO 1 · Mancha
+Revisa el motivo y el destino antes de interpretar el resultado.
+
+5
+00:00:15,367 --> 00:00:18,800
+CASO 1 · Taladro ausente
+El empujador simulado representa el destino de la orden.
+
+6
+00:00:18,800 --> 00:00:22,233
+CASO 1 · Rebaba
+Defecto no visto durante el ajuste del detector supervisado.
+
+7
+00:00:22,233 --> 00:00:29,233
+CASO 2 · Comparar detectores
+El estadístico superó al método de diferencia en 12,48 puntos de recall.
+
+8
+00:00:29,233 --> 00:00:36,233
+CASO 3 · Evaluar la iluminación
+H2 no alcanzó su efecto mínimo: 25,04 puntos frente a 50 preregistrados.
+
+9
+00:00:36,233 --> 00:00:43,233
+CASO 4 · Calibrar el umbral
+Se fija con piezas buenas reservadas; el cambio de condiciones limita su validez.
+
+10
+00:00:43,233 --> 00:00:50,233
+CASO 5 · Vigilar deriva
+Con foco, el monitor retuvo todas las buenas: protege, pero reduce disponibilidad.
+
+11
+00:00:50,233 --> 00:00:57,233
+CASO 6 · Cuántas piezas buenas hacen falta
+Ajustando con 50 en vez de 400 se pierden 0,12 puntos de recall.
+
+12
+00:00:57,233 --> 00:01:04,233
+CASO 7 · Medir POD
+La probabilidad de detección se informa según la clase y el tamaño del defecto.
+
+13
+00:01:04,233 --> 00:01:08,233
+Uso adecuado: docencia, prototipado y análisis experimental.
+No está validado para controlar maquinaria industrial.

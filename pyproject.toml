@@ -1,0 +1,15 @@
+# Configuración común de herramientas para el repositorio fuente.
+# La aplicación trabaja con artefactos y datos relativos al checkout; no se declara
+# aquí una distribución wheel hasta separar explícitamente rutas y recursos.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["salidas", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+# Revisa errores, imports, errores comunes, modernización, docstrings y anotaciones.
+select = ["E", "F", "W", "I", "B", "UP", "D", "ANN"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

@@ -158,6 +158,53 @@ function pintarHistorial(forzar = false) {
   ])));
 }
 
+// ── Ejecuciones guardadas ───────────────────────────────────────────────
+function tablaFallos(fallos) {
+  const tabla = document.createElement("table");
+  const cabecera = tabla.createTHead().insertRow();
+  for (const titulo of ["N.º", "Pieza real", "Orden", "Destino", "Semilla", "Inspector", "Perturbación"]) {
+    const th = document.createElement("th");
+    th.textContent = titulo;
+    cabecera.appendChild(th);
+  }
+  tabla.createTBody().append(...fallos.map((f) => fila([
+    f.numero, nombrePieza(f.defecto), ORDEN[f.orden][0], DESTINO[f.destino], f.semilla, f.inspector,
+    f.perturbacion === "ninguna" ? "–" : f.perturbacion,
+  ])));
+  const marco = document.createElement("div");
+  marco.className = "desplazable";
+  marco.appendChild(tabla);
+  return marco;
+}
+
+function bloqueEjecucion(e) {
+  const r = e.resumen;
+  const caja = document.createElement("details");
+  caja.className = "ejecucion";
+  const titulo = document.createElement("summary");
+  const origen = e.origen === "web" ? "Interfaz" : "Línea de órdenes";
+  titulo.textContent = `${e.inicio.replace("T", " ")} · ${origen} · ${r.piezas} piezas · `
+    + `${r.destino_correcto} bien clasificadas · ${r.buenas_rechazadas} buenas rechazadas · `
+    + `${r.defectuosas_aceptadas} defectuosas aceptadas · ${r.retenidas} retenidas`;
+  const detalle = document.createElement("p");
+  detalle.className = "nota";
+  detalle.textContent = `Inspector: ${e.inspectores.join(", ")}. Perturbación: ${e.perturbaciones.join(", ")}.`;
+  caja.append(titulo, detalle);
+  if (e.fallos.length) caja.appendChild(tablaFallos(e.fallos));
+  else {
+    const nada = document.createElement("p");
+    nada.textContent = "Sin fallos ni piezas retenidas.";
+    caja.appendChild(nada);
+  }
+  return caja;
+}
+
+async function cargarEjecuciones() {
+  const lista = await pedir("/api/ejecuciones");
+  $("#ejecuciones-vacio").hidden = lista.length > 0;
+  $("#ejecuciones").replaceChildren(...lista.map(bloqueEjecucion));
+}
+
 // ── Estudio ─────────────────────────────────────────────────────────────
 const RETENCION_VACIA = 0.5;  // si H4 se cumple reteniendo más de esto, no demuestra utilidad
 
@@ -169,7 +216,7 @@ function veredicto(id, v) {
 }
 
 const HIPOTESIS = {
-  H1: ["El estadístico recupera más defectos que el de diferencia", (v) => `+${puntos(v.mejora_recall)} de recall; p ajustado ${v.p_holm.toExponential(1)}`],
+  H1: ["El estadístico recupera más defectos que el de diferencia", (v) => `+${puntos(v.mejora_recall)} de recall; p ajustado ${v.p_holm.toExponential(1).replace(".", ",")}`],
   H2: ["La corrección cuadrática reduce los falsos rechazos con foco", (v) => `reducción de ${puntos(v.reduccion_falsos_rechazos)} (se exigían 50)`],
   H3: ["El umbral conforme acota los falsos rechazos", (v) => `media ${porcentaje(v.media_observada, 2)}; p95 ${porcentaje(v.p95_remuestreos, 2)} frente a ${porcentaje(v.p95_teorica, 2)}`],
   H4: ["El monitor evita rechazos erróneos con foco", (v) => `rechazadas ${porcentaje(v.buenas_rechazadas_con_monitor)}; retenidas ${porcentaje(v.buenas_retenidas)}`],
@@ -258,6 +305,40 @@ async function enviar(ruta, cuerpo) {
   }
 }
 
+// ── Pestañas ────────────────────────────────────────────────────────────
+const pestanas = () => [...document.querySelectorAll('[role="tab"]')];
+
+// Muestra un panel. El nombre queda en la dirección (#historial) para poder enlazarlo.
+function abrirPestana(nombre) {
+  const elegida = pestanas().find((p) => p.dataset.panel === nombre) || pestanas()[0];
+  const panel = elegida.dataset.panel;
+  for (const p of pestanas()) {
+    p.setAttribute("aria-selected", String(p === elegida));
+    p.tabIndex = p === elegida ? 0 : -1;   // con el tabulador solo se entra en la activa
+  }
+  document.querySelectorAll(".panel").forEach((caja) => { caja.hidden = caja.id !== panel; });
+  history.replaceState(null, "", `#${panel}`);
+  if (panel === "estudio") cargarEstudio().catch((e) => avisar(`No se pudo leer el estudio: ${e.message}`));
+  if (panel === "historial") cargarEjecuciones().catch((e) => avisar(`No se pudo leer el historial: ${e.message}`));
+}
+
+// Clic, y flechas, Inicio y Fin desde el teclado (patrón de pestañas de WAI-ARIA).
+function conectarPestanas() {
+  pestanas().forEach((pestana, i) => {
+    pestana.addEventListener("click", () => abrirPestana(pestana.dataset.panel));
+    pestana.addEventListener("keydown", (e) => {
+      const total = pestanas().length;
+      const destino = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: total - 1 }[e.key];
+      if (destino === undefined) return;
+      e.preventDefault();
+      const otra = pestanas()[(destino + total) % total];
+      abrirPestana(otra.dataset.panel);
+      otra.focus();
+    });
+  });
+  window.addEventListener("hashchange", () => abrirPestana(location.hash.slice(1)));
+}
+
 function conectarControles() {
   document.querySelectorAll("[data-accion]").forEach((b) => b.addEventListener("click", () => enviar("/api/orden", { accion: b.dataset.accion })));
   $("#controles").addEventListener("input", (e) => {
@@ -275,11 +356,7 @@ function conectarControles() {
   });
   $("#solo-errores").addEventListener("change", () => estado && pintarHistorial(true));
   $("#condicion").addEventListener("change", pintarCondicion);
-  document.querySelectorAll('[role="tab"]').forEach((pestana) => pestana.addEventListener("click", () => {
-    document.querySelectorAll('[role="tab"]').forEach((p) => p.setAttribute("aria-selected", String(p === pestana)));
-    document.querySelectorAll(".panel").forEach((panel) => { panel.hidden = panel.id !== pestana.dataset.panel; });
-    if (pestana.dataset.panel === "estudio") cargarEstudio().catch((e) => avisar(`No se pudo leer el estudio: ${e.message}`));
-  }));
+  conectarPestanas();
   $("#tema").addEventListener("click", () => {
     document.documentElement.dataset.tema = temaOscuro() ? "claro" : "oscuro";
     try { localStorage.setItem("tema", document.documentElement.dataset.tema); } catch { /* sin almacenamiento */ }
@@ -324,5 +401,6 @@ try {
   if (guardado) document.documentElement.dataset.tema = guardado;
 } catch { /* sin almacenamiento */ }
 conectarControles();
+abrirPestana(location.hash.slice(1));
 consultar();
 fotograma();

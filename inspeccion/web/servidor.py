@@ -10,6 +10,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
+from ..historial import CARPETA as HISTORIAL
+from ..historial import listar
 from .simulador import Simulador
 
 ESTATICOS = Path(__file__).resolve().parent / "static"
@@ -40,12 +42,13 @@ class Cambios(BaseModel):
     velocidad: float | None = None
 
 
-def crear_app(simulador: Simulador, evidencia: Path = EVIDENCIA) -> FastAPI:
+def crear_app(simulador: Simulador, evidencia: Path = EVIDENCIA, historial: Path = HISTORIAL) -> FastAPI:
     """Construye la aplicación alrededor de un simulador.
 
     Args:
         simulador: estación que se controla; se arranca y detiene con la aplicación.
         evidencia: carpeta con ``estudio.json`` y las figuras.
+        historial: carpeta con las ejecuciones registradas.
     """
 
     @asynccontextmanager
@@ -98,6 +101,10 @@ def crear_app(simulador: Simulador, evidencia: Path = EVIDENCIA) -> FastAPI:
             return Response(status_code=204)  # todavía no hay imagen
         return Response(datos, media_type=IMAGENES[nombre], headers={"Cache-Control": "no-store"})
 
+    @app.get("/api/ejecuciones")
+    def ejecuciones() -> list:
+        return list(listar(historial))
+
     @app.get("/api/estudio")
     def estudio() -> Response:
         ruta = evidencia / "estudio.json"
@@ -125,4 +132,5 @@ def servir(config: dict, puerto: int) -> None:
     import uvicorn
 
     print(f"Interfaz en http://{DIRECCION}:{puerto}  (Ctrl+C para salir)", flush=True)
-    uvicorn.run(crear_app(Simulador(config)), host=DIRECCION, port=puerto, log_level="warning")
+    app = crear_app(Simulador(config, HISTORIAL))
+    uvicorn.run(app, host=DIRECCION, port=puerto, log_level="warning")

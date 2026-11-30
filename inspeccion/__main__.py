@@ -8,6 +8,8 @@
     estacion  procesa un turno en bucle cerrado
     grabar    genera el vídeo y las capturas
     visor     abre el visor interactivo de MuJoCo
+    exportar  escribe geometría y trayectorias para el diseño (Fusion, FreeCAD, Blender)
+    rendimiento  mide tiempos de ajuste, latencia y memoria en este equipo
 """
 
 import argparse
@@ -47,6 +49,9 @@ def _argumentos(argv: list[str] | None) -> argparse.Namespace:
     web = ordenes.add_parser("web", help="interfaz web local")
     web.add_argument("--puerto", type=int, default=8013)
 
+    ordenes.add_parser("rendimiento", help="tiempos de ajuste, latencia y memoria")
+    exportacion = ordenes.add_parser("exportar", help="datos para el diseño CAD y los renders")
+    exportacion.add_argument("--salida", type=Path, help="carpeta de destino")
     for nombre in ("estacion", "grabar", "visor"):
         orden = ordenes.add_parser(nombre)
         orden.add_argument("--detector", choices=("diferencia", "estadistico", "supervisado"), default="estadistico")
@@ -94,16 +99,38 @@ def main(argv: list[str] | None = None) -> int:
         from .web.servidor import servir
 
         servir(config, args.puerto)
+    elif args.orden == "rendimiento":
+        from .rendimiento import medir
+
+        ruta = EVIDENCIA / "rendimiento.json"
+        guardar(ruta, medir(config))
+        print(f"Datos en {ruta}")
+    elif args.orden == "exportar":
+        _exportar(args, config)
     else:
         _en_estacion(args, config)
     return 0
+
+
+def _exportar(args: argparse.Namespace, config: dict) -> None:
+    """Ajusta el inspector de referencia y escribe los datos de diseño."""
+    from .escena import Escena
+    from .exportar import CARPETA, exportar
+    from .inspector import preparar_banco
+
+    with Escena() as escena:
+        print("Ajustando detectores y umbrales…", flush=True)
+        banco = preparar_banco(escena, config, ("plano",))
+        inspector = banco.inspector("estadistico", "plano", con_monitor=True)
+        print(exportar(escena, inspector, args.salida or CARPETA))
 
 
 def _en_estacion(args: argparse.Namespace, config: dict) -> None:
     """Órdenes que necesitan una estación ajustada."""
     from .datos import semilla_base
     from .escena import Escena
-    from .estacion import secuencia, turno
+    from .estacion import Ciclo, secuencia, turno
+    from .historial import Ejecucion
     from .inspector import preparar_banco
 
     with Escena() as escena:
@@ -113,6 +140,9 @@ def _en_estacion(args: argparse.Namespace, config: dict) -> None:
         piezas = secuencia(args.piezas, semilla_base(config, 0, "demostracion"))
         if args.orden == "estacion":
             informe = turno(escena, inspector, piezas)
+            registro = Ejecucion("estacion")
+            for ciclo in informe["ciclos"]:
+                registro.anotar(Ciclo(**ciclo), inspector.nombre)
             guardar(RAIZ / "salidas" / f"turno-{args.detector}.json", informe)
             print(json.dumps({k: v for k, v in informe.items() if k != "ciclos"}, indent=2, ensure_ascii=False))
         elif args.orden == "grabar":

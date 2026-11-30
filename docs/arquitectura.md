@@ -43,6 +43,7 @@ flowchart LR
 | Registro | `historial.py` | Guardar cada ejecución y sus fallos en `salidas/historial/`, de forma atómica. |
 | Intercambio de diseño | `exportar.py` | Escribir cotas, cámaras, luces y trayectorias en `diseno/datos/`. |
 | Coste de cómputo | `rendimiento.py` | Medir ajuste, latencia y memoria en el equipo que lo ejecuta. |
+| Datos para otro equipo | `entrenamiento.py` | Exportar recortes etiquetados con semillas de desarrollo y sus huellas. |
 
 ## Flujo de una pieza
 

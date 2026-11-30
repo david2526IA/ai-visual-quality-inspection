@@ -2,7 +2,7 @@
 
 Todo sale del render de MuJoCo, que sirve como evidencia de lo que hace el sistema.
 Las imágenes fotorrealistas de presentación (Blender) son un trabajo aparte descrito
-en ``docs/encargo-diseno.md``.
+en ``diseno/ENCARGO.md``.
 """
 
 import shutil
@@ -18,7 +18,8 @@ from .escena import DEFECTOS, Escena, Pieza, sortear_pieza
 from .estacion import procesar
 from .inspector import Decision, Inspector
 
-ANCHO, ALTO, FPS = 960, 540, 30
+ANCHO, ALTO, FPS = 1920, 1080, 30  # el máximo lo fija offwidth/offheight en la escena
+ESCALA_ROTULO = ANCHO / 960  # el rótulo se diseñó sobre 960 píxeles de ancho
 SEMILLA_MOSAICO = 500_000
 SEMILLA_VIDEO = 600_000
 AMARILLO = (255, 220, 0)
@@ -119,7 +120,16 @@ def grabar(escena: Escena, inspector: Inspector, carpeta: Path) -> Path:
                 imagen = video.render().copy()
                 orden = decision.orden if decision else "..."
                 texto = f"pieza: {pieza.defecto or 'buena'}   orden: {orden}"
-                cv2.putText(imagen, texto, (20, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.85, (20, 20, 20), 2, cv2.LINE_AA)
+                cv2.putText(
+                    imagen,
+                    texto,
+                    (round(20 * ESCALA_ROTULO), round(38 * ESCALA_ROTULO)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.85 * ESCALA_ROTULO,
+                    (20, 20, 20),
+                    round(2 * ESCALA_ROTULO),
+                    cv2.LINE_AA,
+                )
                 if (
                     not captura_guardada
                     and orden == "rechazar"

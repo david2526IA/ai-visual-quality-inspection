@@ -5,10 +5,12 @@ simulación y el renderizado ocurren en :meth:`Simulador._bucle`. El servidor we
 lee copias del estado y deja órdenes, protegidas por un cerrojo.
 """
 
+import sys
 import threading
 import time
 from collections import deque
 from dataclasses import asdict, dataclass, replace
+from pathlib import Path
 
 import cv2
 import mujoco
@@ -17,6 +19,7 @@ import numpy as np
 from ..datos import semilla_base
 from ..escena import DEFECTOS, Escena, Pieza, sortear_pieza
 from ..estacion import Ciclo, procesar, resumen
+from ..historial import Ejecucion
 from ..iluminacion import PERTURBACIONES, perturbar
 from ..inspector import NOMBRES_DETECTORES, Banco, Decision, preparar_banco
 from ..media import pintar_mapa, pintar_vista
@@ -49,9 +52,16 @@ class _Interrupcion(Exception):
 class Simulador:
     """Estación en marcha, controlable desde otro hilo."""
 
-    def __init__(self, config: dict) -> None:
-        """Guarda la configuración; no hace nada pesado hasta :meth:`iniciar`."""
+    def __init__(self, config: dict, carpeta_historial: Path | None = None) -> None:
+        """Guarda la configuración; no hace nada pesado hasta :meth:`iniciar`.
+
+        Args:
+            config: configuración del proyecto.
+            carpeta_historial: dónde registrar las ejecuciones; ``None`` no guarda nada.
+        """
         self.config = config
+        self._carpeta_historial = carpeta_historial
+        self._ejecucion: Ejecucion | None = None
         self._cerrojo = threading.Lock()
         self._despertar = threading.Event()
         self._cerrar = threading.Event()
@@ -108,6 +118,7 @@ class Simulador:
                 self._siguiente = 0
                 self._historial.clear()
                 self._ciclos.clear()
+                self._ejecucion = None  # la siguiente pieza abre un registro nuevo
                 self._ultima = None
                 for clave in ("camara", "vista", "mapa"):
                     self._imagenes.pop(clave, None)
@@ -275,7 +286,25 @@ class Simulador:
             )
             if self._ultima is not None:
                 self._ultima["destino"] = ciclo.destino
+            self._registrar(ciclo, inspector.nombre, ajustes)
         self._cerrar.wait(PAUSA_ENTRE_PIEZAS / ajustes.velocidad)
+
+    def _registrar(self, ciclo: Ciclo, inspector: str, ajustes: Ajustes) -> None:
+        """Guarda la pieza en el historial. Se llama con el cerrojo tomado.
+
+        Un disco lleno o sin permisos no detiene la estación: solo se avisa.
+        """
+        if self._carpeta_historial is None:
+            return
+        if self._ejecucion is None:
+            self._ejecucion = Ejecucion("web", self._carpeta_historial)
+        perturbacion = ajustes.perturbacion
+        if perturbacion != "ninguna":
+            perturbacion = f"{perturbacion} {ajustes.nivel:g}"
+        try:
+            self._ejecucion.anotar(ciclo, inspector, perturbacion)
+        except OSError as error:
+            print(f"No se pudo guardar el historial: {error}", file=sys.stderr, flush=True)
 
     def _publicar_decision(
         self, escena: Escena, pieza: Pieza, decision: Decision, perturbacion: tuple[str, float] | None, indice: int

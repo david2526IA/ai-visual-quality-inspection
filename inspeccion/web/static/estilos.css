@@ -121,6 +121,10 @@ select { background: var(--superficie); color: var(--tinta); border: 1px solid v
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
 th { color: var(--tinta-2); font-size: .8rem; }
+.ejecucion { border-top: 1px solid var(--borde); padding: .5rem 0; }
+.ejecucion summary { cursor: pointer; font-variant-numeric: tabular-nums; }
+.ejecucion .desplazable { margin-top: .5rem; }
+#historial { display: flex; flex-direction: column; gap: 1.25rem; }
 .figuras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 1.25rem; }
 .figuras img { width: 100%; height: auto; border-radius: 6px; }
 .prosa { max-width: 70ch; }

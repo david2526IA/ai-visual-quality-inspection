@@ -10,6 +10,7 @@
     visor     abre el visor interactivo de MuJoCo
     exportar  escribe geometría y trayectorias para el diseño (Fusion, FreeCAD, Blender)
     rendimiento  mide tiempos de ajuste, latencia y memoria en este equipo
+    datos-entrenamiento  exporta recortes etiquetados (semillas de desarrollo)
 """
 
 import argparse
@@ -52,6 +53,9 @@ def _argumentos(argv: list[str] | None) -> argparse.Namespace:
     ordenes.add_parser("rendimiento", help="tiempos de ajuste, latencia y memoria")
     exportacion = ordenes.add_parser("exportar", help="datos para el diseño CAD y los renders")
     exportacion.add_argument("--salida", type=Path, help="carpeta de destino")
+    entrenar = ordenes.add_parser("datos-entrenamiento", help="recortes etiquetados para otro equipo")
+    entrenar.add_argument("--reducido", action="store_true", help="pocas piezas, para probar")
+    entrenar.add_argument("--salida", type=Path, help="carpeta de destino")
     for nombre in ("estacion", "grabar", "visor"):
         orden = ordenes.add_parser(nombre)
         orden.add_argument("--detector", choices=("diferencia", "estadistico", "supervisado"), default="estadistico")
@@ -107,6 +111,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Datos en {ruta}")
     elif args.orden == "exportar":
         _exportar(args, config)
+    elif args.orden == "datos-entrenamiento":
+        from .entrenamiento import CARPETA, exportar_datos
+        from .escena import Escena
+
+        if args.reducido:
+            config = reducida(config)
+        with Escena() as escena:
+            print(exportar_datos(escena, config, args.salida or CARPETA, lambda m: print(m, flush=True)))
     else:
         _en_estacion(args, config)
     return 0

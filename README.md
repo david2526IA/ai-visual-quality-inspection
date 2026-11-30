@@ -22,6 +22,7 @@ El estudio compara tres detectores (`diferencia`, `estadistico` y `supervisado`)
 - [Ficha de datos](docs/ficha-datos.md)
 - [Casos de uso](docs/casos-de-uso.md)
 - [Encargo de diseño: CAD y Blender](diseno/ENCARGO.md)
+- [Entrenamiento pendiente: detector profundo](entrenamiento/PENDIENTE.md)
 - [Guía de uso de la interfaz y los comandos](docs/guia-de-uso.md)
 - [Vídeo guía subtitulado](docs/uso/videos/guia-casos-g13.mp4) · [transcripción SRT](docs/uso/videos/guia-casos-g13.es.srt)
 - [Discusión del confirmatorio](docs/discusion.md)
@@ -96,6 +97,9 @@ python -m venv .venv
 # Mide tiempos de ajuste, latencia y memoria en este equipo.
 .\.venv\Scripts\python.exe -m inspeccion rendimiento
 
+# Exporta recortes etiquetados (semillas de desarrollo) para entrenar en otro equipo.
+.\.venv\Scripts\python.exe -m inspeccion datos-entrenamiento --reducido
+
 # Abre la simulación interactiva.
 .\.venv\Scripts\python.exe -m inspeccion visor --detector estadistico --correccion plano --piezas 10
 ```
@@ -125,7 +129,7 @@ El CAD detallado y el render de presentación en Blender quedan pendientes y est
 
 ## Extensiones posteriores
 
-- Comparar con un detector profundo (PaDiM o PatchCore) en una RTX 4090, con preregistro propio.
+- Comparar con un detector profundo (PaDiM o PatchCore) en una RTX 4090, con preregistro propio: ver [lo preparado y lo que falta](entrenamiento/PENDIENTE.md).
 - Ampliar los defectos y validar con cámara, cinta y actuador físicos son extensiones futuras; el alcance actual se limita al simulador.
 
 ## Licencia y reutilización

@@ -137,3 +137,5 @@ El CAD detallado y el render de presentación en Blender quedan pendientes y est
 Código, documentación y material generado se publican con licencia [MIT](LICENSE). Las dependencias conservan sus propias licencias. La cita bibliográfica propuesta está en [`CITATION.cff`](CITATION.cff).
 
 El repositorio se desarrolla desde el checkout porque el CLI guarda resultados y figuras junto al código. `pyproject.toml` centraliza la configuración de Ruff; la CI instala desde `requirements-dev.txt` y verifica el código sin GPU.
+
+**Autor** [David (@david2526IA)](https://github.com/david2526IA)
